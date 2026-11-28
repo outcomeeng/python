@@ -38,7 +38,7 @@ Before invoking this skill:
 
 1. **Evidence must exist** - Established through `/verify`; when test is selected, expressed through `/test` and `/author-python-test`
 2. **Evidence must be reviewed** - Approved by the auditor matching each selected evidence type
-3. **Spec must be loaded** - Context from `/spec-tree:contextualize`
+3. **Spec must be loaded** - Context from `/product-tree:contextualize`
 4. **Standards are pre-loaded above**
 
 If required evidence does not exist or lacks approval, return to the evidence workflow.
@@ -46,11 +46,11 @@ If required evidence does not exist or lacks approval, return to the evidence wo
 
 <audit_requirement_handoff>
 
-For every `/verify` routing row whose verification type is audit, the authoritative requirement is the exact assertion or decision-rule text in the routed spec or decision artifact carrying `([audit:{rule-slug}])` or the pathless `([audit])` that the foundation admits for a toolchain without slug support.
+For every `/verify` routing row whose verification type is audit, the authoritative requirement is the exact assertion or decision-rule text that stands under an `### Audit` group heading in the routed spec or decision artifact. The group heading carries a rule's verification type, and an Audit row carries no tag: a row under an `### Audit` heading is one audit row, and a row outside every `### Audit` heading is none, whether or not it ends in an `[audit]` tag.
 
 Before reporting completion:
 
-1. Read the routed source artifact again and confirm the exact subject text still carries `([audit:{rule-slug}])` or the pathless `([audit])` that the foundation admits for a toolchain without slug support.
+1. Read the routed source artifact again and confirm the exact subject text still stands under an `### Audit` group heading.
 2. Emit one row per audit routing row under `Audit requirements`:
 
 ```text
@@ -69,7 +69,7 @@ Run the product's own canonical commands when it documents them — a `CLAUDE.md
 `allowed-tools` preapproves only the listed raw-tool fallbacks. A repository-canonical wrapper outside those patterns uses the runtime's normal per-call approval path; NEVER select a fallback merely to avoid that approval.
 
 Resolve `<python-source-paths>` to the implementation paths declared by the product's package metadata and named by the governed test imports or eval producer contract. Never assume a package directory name.
-Set `{node_path}` to the canonical full node path established by the loaded spec-tree context.
+Set `{node_path}` to the canonical full node path established by the loaded product-tree context.
 
 **Step 1 — Understand the selected evidence.** Read `/verify`'s routing result for the node and handle every selected type:
 
@@ -306,7 +306,7 @@ What happened: tests, mypy, and Ruff passed, then the readiness report omitted t
 
 Why it failed: “preserve the audit requirement” named no source artifact or observable handoff.
 
-How to avoid: apply `<audit_requirement_handoff>`, re-read each routed audit subject tagged `([audit:{rule-slug}])` or the pathless `([audit])`, and require one `preserved` report row per audit routing row before readiness.
+How to avoid: apply `<audit_requirement_handoff>`, re-read each routed audit subject under its `### Audit` group heading, and require one `preserved` report row per audit routing row before readiness.
 
 **Claude self-attested Python standards compliance.**
 
